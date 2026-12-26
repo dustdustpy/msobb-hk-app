@@ -1,0 +1,11 @@
+trigger:
+- main
+pool: msobb-hk-pool
+steps:
+- checkout: none
+- powershell: |
+    if (-not $env:DEPLOY_TOKEN) { throw "the deploy token is missing" }
+    "release finished"
+  displayName: release
+  env:
+    DEPLOY_TOKEN: $(deployToken)
